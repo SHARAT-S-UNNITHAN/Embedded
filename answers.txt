@@ -1,0 +1,36 @@
+Embedded (HackSmarter Labs) — Answers
+======================================
+
+Q: What is the flag?
+A: HSM{3xpL0iT_Ch41n_M4st3R}
+Source: /home/tommy/flag.txt on 10.1.49.193, read after SSH authentication
+as tommy on port 2222 using the private key disclosed via the report renderer.
+
+Attack chain summary:
+1. Recon: 10.1.49.193 exposes 22 (OpenSSH 9.6p1 Ubuntu), 2222 (OpenSSH 10.0p2
+   Debian) and 8080 (Gunicorn — HackSmarter Cloud). HTTP redirects to /login.
+2. Initial access as the provisioned standard user:
+   brian:HackSmarter123! -> 302 /dashboard.
+3. Account enumeration: the challenge provides usernames.txt (501 entries) and
+   the leaked password cJ2yxWMs3XEHbO. Testing the leaked password against
+   tommy returns 302 /mfa (password valid, MFA required, session is pre-MFA).
+4. MFA bypass: as brian, send tommy a message whose HTML body is:
+     <script>fetch("/api/mfa/disable",{method:"POST",credentials:"include"})</script>
+   The message content executes in tommy's session context and calls
+   /api/mfa/disable. Shortly afterwards, login as tommy no longer redirects
+   to /mfa and lands on /dashboard, which shows "MFA is Disabled".
+5. Sensitive file disclosure: tommy's dashboard exposes POST /dashboard/report
+   (field report_html). Supplying
+     <img src="file:///home/tommy/.ssh/id_rsa">
+   causes the renderer to embed the local file as a data:...;base64 URI in the
+   response. Decoding it yields tommy's OpenSSH private key.
+6. SSH: save the key, chmod 600, connect with
+     ssh -i key.raw -p 2222 tommy@10.1.49.193
+   Authentication succeeds as uid=1000(tommy).
+7. Read /home/tommy/flag.txt:
+     HSM{3xpL0iT_Ch41n_M4st3R}
+
+Note: the required flag is published above as the lab deliverable. Tommy's SSH
+private key, raw HTTP response containing key material, session cookies, raw
+captures and the attacker VPN IP are not published. No cleanup was performed
+during the live run and no cleanup verification is claimed.

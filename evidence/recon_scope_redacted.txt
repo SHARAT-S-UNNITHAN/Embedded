@@ -1,0 +1,35 @@
+Embedded (HackSmarter Labs) — Redacted Evidence: Reconnaissance and Scope
+==========================================================================
+
+Target: 10.1.49.193 (single in-scope host)
+Source: lab console transcript, sanitized for public release.
+
+$ nmap -Pn -n -p 22,2222,8080 10.1.49.193
+Starting Nmap 7.99 ( https://nmap.org )
+Nmap scan report for 10.1.49.193
+Host is up (0.25s latency).
+
+PORT     STATE SERVICE       VERSION
+22/tcp   open  ssh           OpenSSH 9.6p1 Ubuntu
+2222/tcp open  EtherNetIP-1  OpenSSH 10.0p2 Debian
+8080/tcp open  http-proxy    Gunicorn
+
+HTTP root
+---------
+$ curl -s -i http://10.1.49.193:8080/
+HTTP/1.1 302 FOUND
+Server: gunicorn
+Location: /login
+
+$ curl -s -i http://10.1.49.193:8080/login
+HTTP/1.1 200 OK
+Title: HackSmarter Cloud
+Form: POST /login (username, password)
+
+Ports 80/443 were not open on the target.
+
+Notes
+-----
+- Web application is HackSmarter Cloud on Gunicorn (port 8080).
+- Two SSH daemons are exposed: port 22 and port 2222.
+- The attacker VPN/tunnel address is redacted as <ATTACKER_IP>.

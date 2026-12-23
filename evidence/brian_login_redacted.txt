@@ -1,0 +1,45 @@
+Embedded (HackSmarter Labs) — Redacted Evidence: Initial Access as brian
+=========================================================================
+
+Target: http://10.1.49.193:8080
+Source: lab console transcript, sanitized for public release.
+
+Provisioned standard account
+----------------------------
+Username: brian
+Password: HackSmarter123!
+
+$ curl -s -c bcookies.txt -D bh.txt -o bhome.html \
+    -d 'username=brian&password=HackSmarter123!' \
+    http://10.1.49.193:8080/login
+HTTP/1.1 302 FOUND
+Location: /dashboard
+Set-Cookie: session=<REDACTED>; HttpOnly; Path=/
+
+Authenticated dashboard (brian)
+-------------------------------
+Welcome back, brian
+
+Navigation links:
+  /dashboard
+  /messages
+  /messages/send
+  /update_profile
+  /mfa/setup
+  /logout
+
+Security Status:
+  Enable MFA
+
+Message composer (/messages/send)
+---------------------------------
+Form: POST /messages/send
+  recipient: Recipient Username
+  body:      Message Body (HTML supported)
+
+Notes
+-----
+- brian is a normal user with no MFA enabled.
+- The message body field explicitly supports HTML, which is the entry point
+  for the stored XSS payload used against tommy.
+- Session cookie values are redacted.

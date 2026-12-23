@@ -1,0 +1,37 @@
+Embedded (HackSmarter Labs) — Redacted Evidence: SSH as tommy and Final Flag
+============================================================================
+
+Target: 10.1.49.193:2222 (SSH)
+Source: lab console transcript, sanitized for public release.
+
+$ ssh -i key.raw -p 2222 -o StrictHostKeyChecking=no tommy@10.1.49.193
+Warning: Permanently added '[10.1.49.193]:2222' (ED25519) to the list of known hosts.
+
+$ id
+uid=1000(tommy) gid=1000(tommy) groups=1000(tommy)
+
+$ pwd
+/home/tommy
+
+$ ls -la
+total 28
+drwx------ 1 tommy tommy 4096 Jul 16 15:44 .
+drwxr-xr-x 1 root  root  4096 Jul 16 15:42 ..
+-rw-r--r-- 1 tommy tommy  220 May  9  2026 .bash_logout
+-rw-r--r-- 1 tommy tommy 3526 May  9  2026 .bashrc
+-rw-r--r-- 1 tommy tommy  807 May  9  2026 .profile
+drwx------ 1 tommy tommy 4096 Jul 16 15:43 .ssh
+-r-------- 1 tommy tommy   26 Jul 16 15:44 flag.txt
+
+$ cat flag.txt
+HSM{3xpL0iT_Ch41n_M4st3R}
+
+[ANSWER] Final flag: HSM{3xpL0iT_Ch41n_M4st3R}
+
+Notes
+-----
+- SSH key material is not published; only the authentication result and
+  non-sensitive post-authentication output are shown.
+- No cleanup was performed during the live run and no cleanup verification is
+  claimed. The sent message and disabled MFA state remain on the lab instance.
+- Attacker VPN/tunnel address is redacted as <ATTACKER_IP>.

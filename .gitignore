@@ -1,0 +1,38 @@
+# Secrets and private engagement artifacts — never commit
+/private/
+key.raw
+key.txt
+id_rsa
+id_ed25519
+*.key
+*.pem
+*.ppk
+*.pfx
+*.p12
+*.kdbx
+*.kdb
+*.ccache
+*.kirbi
+*.exe
+*.dll
+*.bin
+
+# Raw captures, session material and scratch files
+*_raw.txt
+*_redacted_raw.txt
+cookies.txt
+bcookies.txt
+tcookies.txt
+*.cook*
+*.log
+*.pcap
+*.pcapng
+
+# Local scratch and editor/OS files
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+*.swp
+.idea/
+.vscode/
